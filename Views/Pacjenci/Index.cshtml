@@ -1,0 +1,76 @@
+@model IEnumerable<GabinetStomatologiczny.Models.Pacjent>
+
+@{
+    ViewData["Title"] = "Pacjenci";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4 animate-fade-in">
+    <div>
+        <h1 class="h2 fw-bold text-dark mb-1">Pacjenci</h1>
+        <p class="text-muted small mb-0">Kartoteki pacjentów, dane osobowe i historia wizyt.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary d-flex align-items-center gap-2">
+        <i class="bi bi-plus-lg"></i>
+        <span>Dodaj Nowego</span>
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm animate-fade-in" style="animation-delay: 0.1s;">
+    <div class="table-responsive">
+        <table class="table table-borderless mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">@Html.DisplayNameFor(model => model.ImieNazwisko)</th>
+                    <th>@Html.DisplayNameFor(model => model.Telefon)</th>
+                    <th class="text-end pe-4">Akcje</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-muted py-5">
+                            <i class="bi bi-people fs-2 d-block mb-2"></i>
+                            Brak pacjentów w systemie.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-semibold text-dark">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-circle p-2 bg-light text-teal d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; color: #0f766e; background-color: rgba(15, 118, 110, 0.08);">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+                                    @Html.DisplayFor(modelItem => item.ImieNazwisko)
+                                </div>
+                            </td>
+                            <td>
+                                <span class="text-muted">
+                                    <i class="bi bi-telephone me-1 text-teal-soft" style="color: #0f766e;"></i>
+                                    @Html.DisplayFor(modelItem => item.Telefon)
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary rounded-3 me-1" title="Edytuj">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info rounded-3 me-1" title="Szczegóły">
+                                        <i class="bi bi-info-circle"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger rounded-3" title="Usuń">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

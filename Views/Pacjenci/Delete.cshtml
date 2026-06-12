@@ -1,0 +1,43 @@
+@model GabinetStomatologiczny.Models.Pacjent
+
+@{
+    ViewData["Title"] = "Usuń Pacjenta";
+}
+
+<div class="mb-4 animate-fade-in">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-3 mb-3 d-inline-flex align-items-center gap-1">
+        <i class="bi bi-arrow-left"></i>
+        <span>Powrót do listy</span>
+    </a>
+    <h1 class="h2 fw-bold text-dark">Usuń Pacjenta</h1>
+    <p class="text-muted small">Czy na pewno chcesz usunąć tę kartotekę? Operacji nie można cofnąć.</p>
+</div>
+
+<div class="row animate-fade-in" style="animation-delay: 0.1s;">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm border-start border-danger border-5 mb-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold text-danger mb-3 d-flex align-items-center gap-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>Uwaga</span>
+                </h5>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4 text-muted small text-uppercase">@Html.DisplayNameFor(model => model.ImieNazwisko)</dt>
+                    <dd class="col-sm-8 fw-semibold text-dark mb-3">@Html.DisplayFor(model => model.ImieNazwisko)</dd>
+                    
+                    <dt class="col-sm-4 text-muted small text-uppercase">@Html.DisplayNameFor(model => model.Telefon)</dt>
+                    <dd class="col-sm-8 fw-semibold text-dark mb-0">@Html.DisplayFor(model => model.Telefon)</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-light p-3 d-flex gap-2 justify-content-end border-0">
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <button type="submit" class="btn btn-danger rounded-3 d-flex align-items-center gap-1">
+                        <i class="bi bi-trash"></i>
+                        <span>Usuń trwale</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

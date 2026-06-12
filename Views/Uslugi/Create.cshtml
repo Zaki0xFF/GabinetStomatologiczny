@@ -1,0 +1,47 @@
+@model GabinetStomatologiczny.Models.Usluga
+
+@{
+    ViewData["Title"] = "Dodaj Usługę";
+}
+
+<div class="mb-4 animate-fade-in">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-3 mb-3 d-inline-flex align-items-center gap-1">
+        <i class="bi bi-arrow-left"></i>
+        <span>Powrót do cennika</span>
+    </a>
+    <h1 class="h2 fw-bold text-dark">Dodaj Usługę</h1>
+    <p class="text-muted small">Wprowadź nazwę i cenę bazową w PLN dla nowej pozycji cennika.</p>
+</div>
+
+<div class="row animate-fade-in" style="animation-delay: 0.1s;">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="form-floating mb-3">
+                        <input asp-for="Nazwa" class="form-control rounded-3" placeholder="Nazwa Usługi" />
+                        <label asp-for="Nazwa"></label>
+                        <span asp-validation-for="Nazwa" class="text-danger small"></span>
+                    </div>
+                    
+                    <div class="form-floating mb-4">
+                        <input asp-for="Cena" class="form-control rounded-3" placeholder="Cena" type="number" step="0.01" />
+                        <label asp-for="Cena"></label>
+                        <span asp-validation-for="Cena" class="text-danger small"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 rounded-3 py-3 d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-check-lg"></i>
+                        <span>Dodaj do Cennika</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

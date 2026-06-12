@@ -1,0 +1,237 @@
+@using GabinetStomatologiczny.Services
+@{
+    ViewData["Title"] = "Strona Główna";
+    var weather = ViewBag.Weather as WeatherInfo;
+    string weatherIcon = "bi-cloud-fill text-white";
+    string weatherDesc = "Brak danych";
+    
+    if (weather != null && weather.IsSuccess)
+    {
+        switch (weather.WeatherCode)
+        {
+            case 0:
+                weatherIcon = "bi-sun-fill text-warning";
+                weatherDesc = "Czyste niebo";
+                break;
+            case 1:
+            case 2:
+            case 3:
+                weatherIcon = "bi-cloud-sun-fill text-white";
+                weatherDesc = "Częściowe zachmurzenie";
+                break;
+            case 45:
+            case 48:
+                weatherIcon = "bi-cloud-fog-fill text-white";
+                weatherDesc = "Mgła";
+                break;
+            case 51:
+            case 53:
+            case 55:
+                weatherIcon = "bi-cloud-drizzle-fill text-white";
+                weatherDesc = "Mżawka";
+                break;
+            case 61:
+            case 63:
+            case 65:
+                weatherIcon = "bi-cloud-rain-fill text-white";
+                weatherDesc = "Deszczowo";
+                break;
+            case 71:
+            case 73:
+            case 75:
+                weatherIcon = "bi-snow text-white";
+                weatherDesc = "Opady śniegu";
+                break;
+            case 80:
+            case 81:
+            case 82:
+                weatherIcon = "bi-cloud-rain-heavy-fill text-white";
+                weatherDesc = "Ulewa";
+                break;
+            case 95:
+            case 96:
+            case 99:
+                weatherIcon = "bi-cloud-lightning-rain-fill text-warning";
+                weatherDesc = "Burza";
+                break;
+            default:
+                weatherIcon = "bi-cloud-fill text-white";
+                weatherDesc = "Zachmurzenie";
+                break;
+        }
+    }
+}
+
+<div class="mb-5 text-center animate-fade-in">
+    <span class="badge bg-teal-soft text-teal px-3 py-2 rounded-pill mb-2" style="background-color: rgba(15, 118, 110, 0.1); color: #0f766e;">Panel Administratora</span>
+    <h1 class="display-4 fw-bold text-dark">System Gabinetu Stomatologicznego</h1>
+    <p class="lead text-muted mx-auto" style="max-width: 600px;">Kompleksowe zarządzanie pacjentami, wizytami i personelem.</p>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-3 mb-4 animate-fade-in" style="animation-delay: 0.1s;">
+        <div class="card h-100 border-0 shadow-sm transition-all">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="rounded-3 p-3 bg-primary-soft" style="background-color: rgba(13, 148, 136, 0.1); color: #0d9488;">
+                        <i class="bi bi-people-fill fs-3"></i>
+                    </div>
+                    <span class="fs-2 fw-bold text-dark">@ViewBag.PatientsCount</span>
+                </div>
+                <div>
+                    <h5 class="fw-bold text-dark mb-1">Pacjenci</h5>
+                    <p class="text-muted small mb-3">Zarządzaj kartotekami i danymi pacjentów.</p>
+                    <a asp-controller="Pacjenci" asp-action="Index" class="btn btn-outline-primary w-100 rounded-3">Zarządzaj</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4 animate-fade-in" style="animation-delay: 0.2s;">
+        <div class="card h-100 border-0 shadow-sm transition-all">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="rounded-3 p-3 bg-success-soft" style="background-color: rgba(25, 135, 84, 0.1); color: #198754;">
+                        <i class="bi bi-calendar-check-fill fs-3"></i>
+                    </div>
+                    <span class="fs-2 fw-bold text-dark">@ViewBag.AppointmentsCount</span>
+                </div>
+                <div>
+                    <h5 class="fw-bold text-dark mb-1">Wizyty</h5>
+                    <p class="text-muted small mb-3">Harmonogram i rejestracja nowych terminów.</p>
+                    <a asp-controller="Wizyty" asp-action="Index" class="btn btn-outline-success w-100 rounded-3">Kalendarz</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4 animate-fade-in" style="animation-delay: 0.3s;">
+        <div class="card h-100 border-0 shadow-sm transition-all">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="rounded-3 p-3 bg-info-soft" style="background-color: rgba(13, 202, 240, 0.1); color: #0dcaf0;">
+                        <i class="bi bi-person-badge-fill fs-3"></i>
+                    </div>
+                    <span class="fs-2 fw-bold text-dark">@ViewBag.DoctorsCount</span>
+                </div>
+                <div>
+                    <h5 class="fw-bold text-dark mb-1">Lekarze</h5>
+                    <p class="text-muted small mb-3">Personel gabinetu i ich specjalizacje.</p>
+                    <a asp-controller="Lekarze" asp-action="Index" class="btn btn-outline-info w-100 rounded-3">Personel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-4 animate-fade-in" style="animation-delay: 0.4s;">
+        <div class="card h-100 border-0 shadow-sm text-white" style="background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);">
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <h6 class="text-uppercase small fw-bold text-white-50 mb-1">Pogoda w Warszawie</h6>
+                        @if (weather != null && weather.IsSuccess)
+                        {
+                            <h2 class="fw-bold mb-0">@weather.Temperature°C</h2>
+                            <p class="small text-white-50 mb-0">@weatherDesc</p>
+                        }
+                        else
+                        {
+                            <p class="small mb-0">Brak danych</p>
+                        }
+                    </div>
+                    <i class="bi @weatherIcon fs-1"></i>
+                </div>
+                <div class="d-flex align-items-center justify-content-between border-top border-white-10 pt-3 mt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.15);">
+                    <span class="small text-white-50">
+                        <i class="bi bi-wind me-1"></i> @(weather != null && weather.IsSuccess ? $"{weather.WindSpeed} km/h" : "-")
+                    </span>
+                    <a asp-controller="Uslugi" asp-action="Index" class="btn btn-sm btn-light text-teal rounded-3 px-3 fw-bold" style="color: #0f766e;">Cennik</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row animate-fade-in" style="animation-delay: 0.5s;">
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 py-3 fw-bold text-dark d-flex align-items-center gap-2">
+                <i class="bi bi-bar-chart-line-fill text-teal" style="color: #0f766e;"></i>
+                <span>Wizyty według Lekarza</span>
+            </div>
+            <div class="card-body">
+                <canvas id="doctorsChart" style="max-height: 250px;"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 py-3 fw-bold text-dark d-flex align-items-center gap-2">
+                <i class="bi bi-pie-chart-fill text-teal" style="color: #0f766e;"></i>
+                <span>Popularność Usług</span>
+            </div>
+            <div class="card-body">
+                <canvas id="servicesChart" style="max-height: 250px;"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctxDoctors = document.getElementById('doctorsChart').getContext('2d');
+        new Chart(ctxDoctors, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.DoctorsLabels)),
+                datasets: [{
+                    label: 'Liczba wizyt',
+                    data: @Html.Raw(Json.Serialize(ViewBag.DoctorsData)),
+                    backgroundColor: 'rgba(15, 118, 110, 0.6)',
+                    borderColor: 'rgba(15, 118, 110, 1)',
+                    borderWidth: 1.5,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        const ctxServices = document.getElementById('servicesChart').getContext('2d');
+        new Chart(ctxServices, {
+            type: 'doughnut',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.ServicesLabels)),
+                datasets: [{
+                    label: 'Liczba wykonanych usług',
+                    data: @Html.Raw(Json.Serialize(ViewBag.ServicesData)),
+                    backgroundColor: [
+                        'rgba(15, 118, 110, 0.7)',
+                        'rgba(13, 148, 136, 0.7)',
+                        'rgba(45, 212, 191, 0.7)',
+                        'rgba(20, 184, 166, 0.7)',
+                        'rgba(13, 202, 240, 0.7)'
+                    ],
+                    borderWidth: 1.5
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    }
+                }
+            }
+        });
+    </script>
+}

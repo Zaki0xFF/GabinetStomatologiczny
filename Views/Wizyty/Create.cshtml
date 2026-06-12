@@ -1,0 +1,69 @@
+@model GabinetStomatologiczny.Models.Wizyta
+
+@{
+    ViewData["Title"] = "Umów Wizytę";
+}
+
+<div class="mb-4 animate-fade-in">
+    <a asp-action="Index" class="btn btn-sm btn-outline-secondary rounded-3 mb-3 d-inline-flex align-items-center gap-1">
+        <i class="bi bi-arrow-left"></i>
+        <span>Powrót do harmonogramu</span>
+    </a>
+    <h1 class="h2 fw-bold text-dark">Umów Wizytę</h1>
+    <p class="text-muted small">Wybierz pacjenta, lekarza, usługę oraz dogodny termin wizyty.</p>
+</div>
+
+<div class="row animate-fade-in" style="animation-delay: 0.1s;">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="PacjentId" class="form-label fw-semibold text-muted small text-uppercase">Pacjent</label>
+                            <select asp-for="PacjentId" class="form-select rounded-3 py-2" asp-items="ViewBag.PacjentId"></select>
+                            <span asp-validation-for="PacjentId" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="LekarzId" class="form-label fw-semibold text-muted small text-uppercase">Lekarz</label>
+                            <select asp-for="LekarzId" class="form-select rounded-3 py-2" asp-items="ViewBag.LekarzId"></select>
+                            <span asp-validation-for="LekarzId" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="UslugaId" class="form-label fw-semibold text-muted small text-uppercase">Usługa</label>
+                            <select asp-for="UslugaId" class="form-select rounded-3 py-2" asp-items="ViewBag.UslugaId"></select>
+                            <span asp-validation-for="UslugaId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Data" class="form-label fw-semibold text-muted small text-uppercase">Data i godzina</label>
+                            <input asp-for="Data" class="form-control rounded-3 py-2" type="datetime-local" />
+                            <span asp-validation-for="Data" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="OpisLeczenia" class="form-label fw-semibold text-muted small text-uppercase">Opis leczenia (opcjonalnie)</label>
+                        <textarea asp-for="OpisLeczenia" class="form-control rounded-3" rows="3" placeholder="Wprowadź krótki opis, np. przegląd, leczenie kanałowe..."></textarea>
+                        <span asp-validation-for="OpisLeczenia" class="text-danger small"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 rounded-3 py-3 d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-calendar2-check-fill"></i>
+                        <span>Zarejestruj Wizytę</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

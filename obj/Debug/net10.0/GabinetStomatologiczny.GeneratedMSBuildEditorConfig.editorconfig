@@ -1,0 +1,103 @@
+is_global = true
+build_property.TargetFramework = net10.0
+build_property.TargetFramework = net10.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v10.0
+build_property.RootNamespace = GabinetStomatologiczny
+build_property.RootNamespace = GabinetStomatologiczny
+build_property.ProjectDir = C:\Users\Rozalia\Documents\Studia\Projekt C#\GabinetStomatologiczny\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Rozalia\Documents\Studia\Projekt C#\GabinetStomatologiczny
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 10.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Lekarze/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVrYXJ6ZVxDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Lekarze/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVrYXJ6ZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Pacjenci/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFjamVuY2lcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Pacjenci/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFjamVuY2lcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Pacjenci/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFjamVuY2lcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Pacjenci/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFjamVuY2lcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Pacjenci/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFjamVuY2lcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Uslugi/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNsdWdpXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Uslugi/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVXNsdWdpXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Wizyty/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2l6eXR5XENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Wizyty/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcV2l6eXR5XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Rozalia/Documents/Studia/Projekt C\#/GabinetStomatologiczny/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-ck22z7h49w

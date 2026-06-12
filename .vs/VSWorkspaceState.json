@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Migrations",
+    "\\Models",
+    "\\Views",
+    "\\Views\\Home",
+    "\\Views\\Lekarze",
+    "\\Views\\Pacjenci",
+    "\\Views\\Shared",
+    "\\Views\\Uslugi",
+    "\\Views\\Wizyty"
+  ],
+  "SelectedNode": "\\Views\\Pacjenci\\Index.cshtml",
+  "PreviewInSolutionExplorer": false
+}

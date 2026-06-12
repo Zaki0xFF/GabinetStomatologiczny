@@ -1,0 +1,75 @@
+@model IEnumerable<GabinetStomatologiczny.Models.Wizyta>
+
+@{
+    ViewData["Title"] = "Harmonogram Wizyt";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4 animate-fade-in">
+    <div>
+        <h1 class="h2 fw-bold text-dark mb-1">Wizyty</h1>
+        <p class="text-muted small mb-0">Harmonogram planowanych i zakończonych wizyt pacjentów.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary d-flex align-items-center gap-2">
+        <i class="bi bi-calendar-plus"></i>
+        <span>Umów Wizytę</span>
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm animate-fade-in" style="animation-delay: 0.1s;">
+    <div class="table-responsive">
+        <table class="table table-borderless mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">@Html.DisplayNameFor(model => model.Data)</th>
+                    <th>@Html.DisplayNameFor(model => model.Pacjent)</th>
+                    <th>@Html.DisplayNameFor(model => model.Lekarz)</th>
+                    <th>@Html.DisplayNameFor(model => model.Usluga)</th>
+                    <th>@Html.DisplayNameFor(model => model.OpisLeczenia)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
+                            Brak umówionych wizyt.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-semibold text-dark">
+                                    <i class="bi bi-calendar3 text-teal me-2" style="color: #0f766e;"></i>
+                                    @item.Data.ToString("dd.MM.yyyy HH:mm")
+                                </div>
+                            </td>
+                            <td class="fw-semibold text-dark">
+                                @Html.DisplayFor(modelItem => item.Pacjent!.ImieNazwisko)
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-dark border px-3 py-2">
+                                    lek. @Html.DisplayFor(modelItem => item.Lekarz!.ImieNazwisko)
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge rounded-pill px-3 py-2" style="background-color: rgba(15, 118, 110, 0.08); color: #0f766e; font-weight: 600;">
+                                    @Html.DisplayFor(modelItem => item.Usluga!.Nazwa)
+                                </span>
+                            </td>
+                            <td class="text-muted small" style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                @(string.IsNullOrEmpty(item.OpisLeczenia) ? "-" : item.OpisLeczenia)
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

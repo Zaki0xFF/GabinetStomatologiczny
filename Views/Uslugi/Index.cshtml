@@ -1,0 +1,106 @@
+@model IEnumerable<GabinetStomatologiczny.Models.Usluga>
+@using System.Collections.Generic
+
+@{
+    ViewData["Title"] = "Usługi i Cennik";
+    var rates = ViewBag.Rates as Dictionary<string, decimal>;
+    decimal eurRate = rates != null && rates.ContainsKey("EUR") ? rates["EUR"] : 0;
+    decimal usdRate = rates != null && rates.ContainsKey("USD") ? rates["USD"] : 0;
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4 animate-fade-in">
+    <div>
+        <h1 class="h2 fw-bold text-dark mb-1">Cennik Usług</h1>
+        <p class="text-muted small mb-0">Wykaz zabiegów stomatologicznych z automatycznym przeliczaniem walut wg kursów NBP.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary d-flex align-items-center gap-2">
+        <i class="bi bi-plus-lg"></i>
+        <span>Dodaj Nową</span>
+    </a>
+</div>
+
+@if (eurRate > 0 || usdRate > 0)
+{
+    <div class="card border-0 shadow-sm mb-4 bg-light animate-fade-in" style="animation-delay: 0.05s;">
+        <div class="card-body py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <span class="small text-muted fw-semibold">
+                <i class="bi bi-info-circle me-1 text-teal" style="color: #0f766e;"></i>
+                Aktualne kursy walut NBP (tabela A):
+            </span>
+            <div class="d-flex gap-3">
+                @if (eurRate > 0)
+                {
+                    <span class="badge bg-white text-dark border px-3 py-2 rounded-3">
+                        <strong>1 EUR</strong> = @eurRate.ToString("F4") PLN
+                    </span>
+                }
+                @if (usdRate > 0)
+                {
+                    <span class="badge bg-white text-dark border px-3 py-2 rounded-3">
+                        <strong>1 USD</strong> = @usdRate.ToString("F4") PLN
+                    </span>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+<div class="card border-0 shadow-sm animate-fade-in" style="animation-delay: 0.1s;">
+    <div class="table-responsive">
+        <table class="table table-borderless mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">@Html.DisplayNameFor(model => model.Nazwa)</th>
+                    <th>@Html.DisplayNameFor(model => model.Cena) (PLN / EUR / USD)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="3" class="text-center text-muted py-5">
+                            <i class="bi bi-tag-fill fs-2 d-block mb-2"></i>
+                            Brak usług w cenniku.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-semibold text-dark">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="rounded-circle p-2 bg-light text-teal d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; color: #0f766e; background-color: rgba(15, 118, 110, 0.08);">
+                                        <i class="bi bi-activity"></i>
+                                    </div>
+                                    @Html.DisplayFor(modelItem => item.Nazwa)
+                                </div>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-3 flex-wrap">
+                                    <span class="fs-5 fw-bold text-dark">@item.Cena.ToString("C2", new System.Globalization.CultureInfo("pl-PL"))</span>
+                                    
+                                    @if (eurRate > 0)
+                                    {
+                                        <span class="badge bg-light text-muted border px-2 py-1.5 rounded-3">
+                                            <i class="bi bi-currency-euro me-1"></i>@((item.Cena / eurRate).ToString("F2")) EUR
+                                        </span>
+                                    }
+                                    @if (usdRate > 0)
+                                    {
+                                        <span class="badge bg-light text-muted border px-2 py-1.5 rounded-3">
+                                            <i class="bi bi-currency-dollar me-1"></i>@((item.Cena / usdRate).ToString("F2")) USD
+                                        </span>
+                                    }
+                                </div>
+                            </td>
+                            <td></td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
